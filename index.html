@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blooming Tracker - مشروع النباتات</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">BT</div>
+      <div class="title">Blooming Tracker</div>
+    </div>
+    <nav class="nav">
+      <a href="#home">الرئيسية</a>
+      <a href="#map">الخريطة</a>
+      <a href="#articles">المقالات</a>
+      <a href="#about">عنّا</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <h1>استكشف مواسم تزهير النباتات</h1>
+        <p>خريطة تفاعلية، مقالات موثوقة، ومصادر مرجعية — جاهز للعرض.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#map">افتح الخريطة</a>
+          <a class="btn outline" href="#articles">المقالات</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="map-section">
+      <div class="map-controls">
+        <input id="searchInput" placeholder="ابحث باسم نبات أو مكان (مثال: Cherry / Tokyo)" />
+        <button id="searchBtn" class="btn">بحث</button>
+        <a id="locateBtn" class="btn outline">📍 حدّد موقعي</a>
+      </div>
+      <div id="mapContainer"></div>
+      <div class="map-legend">
+        <div><span class="dot spring"></span> ربيع</div>
+        <div><span class="dot summer"></span> صيف</div>
+        <div><span class="dot autumn"></span> خريف</div>
+        <div><span class="dot winter"></span> شتاء</div>
+      </div>
+    </section>
+
+    <section id="articles" class="articles-section">
+      <h2>مكتبة المقالات</h2>
+      <p class="subtitle">اضغط على أي بطاقة لقراءة المقال كاملاً.</p>
+      <div id="cards" class="cards-grid">
+        <!-- Cards populated statically for reliability -->
+        <a class="card" href="articles/algae.html">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Algae_Bloom.jpg" alt="Algae">
+          <div class="card-body">
+            <h3>طحالب (Algae)</h3>
+            <p>نظرة عامة على الطحالب، ازدهاراتها وأثرها البيئي.</p>
+          </div>
+        </a>
+
+        <a class="card" href="articles/cherry.html">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Cherry_Blossom_%28Prunus%29.jpg" alt="Cherry Blossom">
+          <div class="card-body">
+            <h3>زهرة الكرز (Cherry Blossom)</h3>
+            <p>رمز الربيع في أماكن كثيرة — معلومات ومواسم التفتح.</p>
+          </div>
+        </a>
+
+        <a class="card" href="articles/chrysanthemum.html">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Chrysanthemum_%28white%29.jpg" alt="Chrysanthemum">
+          <div class="card-body">
+            <h3>زهرة الأقحوان (Chrysanthemum)</h3>
+            <p>معلومات حول الأنواع والاستخدامات الثقافية.</p>
+          </div>
+        </a>
+
+        <a class="card" href="articles/poinsettia.html">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Poinsettia_with_red_bracts.jpg" alt="Poinsettia">
+          <div class="card-body">
+            <h3>البوينسيتيا (Poinsettia)</h3>
+            <p>النبات المرتبط بالمواسم الشتوية والاستخدامات التجارية.</p>
+          </div>
+        </a>
+
+        <a class="card" href="articles/lotus.html">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Lotus_flower_%28Nelumbo_nucifera%29.jpg" alt="Lotus">
+          <div class="card-body">
+            <h3>زهرة اللوتس (Lotus)</h3>
+            <p>نبات مائي ذو أهمية ثقافية واقتصادية.</p>
+          </div>
+        </a>
+
+        <a class="card" href="articles/primrose.html">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/Primrose_%28Primula_vulgaris%29.jpg" alt="Primrose">
+          <div class="card-body">
+            <h3>زهرة الربيع (Primrose)</h3>
+            <p>من أوائل الزهور في الربيع — معلومات وموطن.</p>
+          </div>
+        </a>
+
+        <a class="card" href="articles/moonflower.html">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/66/Moonflower_%28Ipomoea_alba%29.jpg" alt="Moonflower">
+          <div class="card-body">
+            <h3>زهرة الليل (Moonflower)</h3>
+            <p>تفتح ليلاً وتتميز برائحة جذابة.</p>
+          </div>
+        </a>
+
+        <a class="card" href="articles/camellia.html">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Camellia_japonica_NBG.jpg" alt="Camellia">
+          <div class="card-body">
+            <h3>الكاميليا (Camellia)</h3>
+            <p>أزهار رائعة وتزرع كنبات منظر.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <h2>عن المشروع</h2>
+      <p>هذا المشروع يربط ملاحظات التزهير مع بيانات الأرصاد والأقمار الصناعية لعرض تغيرات مواسم التزهير حول العالم.</p>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <h2>تواصل معنا</h2>
+      <p>لو محتاج أي مساعدة راسلنا أو اتصل على:</p>
+      <p class="contact-number">
+        <a href="https://wa.me/201110872816" target="_blank" rel="noopener">📞 +20 11 10872816 (واتساب)</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2025 Blooming Tracker</div>
+    <div>مصدر بيانات مقترح: <a href="https://earthdata.nasa.gov" target="_blank">NASA Earthdata</a></div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
